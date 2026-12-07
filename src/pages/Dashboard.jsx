@@ -134,8 +134,9 @@ export default function Dashboard() {
       const o = { ...best, colorName: win?.color.name, category: win?.color.kind, colorRgb: win?.color.rgb };
       setOut(o);
       addHistory({ ...o, thumb: res.thumb });
-    } catch {
-      setError("Recognition failed. Try a closer, brighter photo of the plate.");
+        } catch (e) {
+      console.error(e);
+      setError("Recognition failed: " + (e && e.message ? e.message : String(e)));
     }
     setBusy(false);
   };
